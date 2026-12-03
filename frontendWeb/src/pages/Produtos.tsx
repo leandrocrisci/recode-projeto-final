@@ -21,7 +21,7 @@ import { useFormStyles } from '../components/FormUtils';
 import { useAuth } from '../context/AuthContext';
 import { mensagemDeErro } from '../utils/erroApi';
 
-const ICON_MAP: Record<string, React.ComponentType<any>> = {
+const ICON_MAP: Record<string, React.ElementType> = {
   caderno: DocumentText24Regular, caneta: Pen24Regular, apagador: Eraser24Regular,
   ferramentas: Wrench24Regular, régua: Ruler24Regular, tesoura: Cut24Regular,
   bolsa: Backpack24Regular, pasta: Folder24Regular, calculadora: Calculator24Regular, caixa: Box24Regular,
@@ -131,7 +131,11 @@ export default function Produtos() {
 
       setImpSuccess(cadastrados + " produtos importados!");
       setSheetUrl(''); load(); setTimeout(() => setImpModal(false), 1500);
-    } catch (err: any) { setError(err.message || 'Erro na importação.'); } finally { setImpLoading(false); }
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Erro na importação.');
+    } finally {
+      setImpLoading(false);
+    }
   };
 
   const columns = [

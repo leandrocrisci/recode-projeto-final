@@ -11,7 +11,7 @@ import {
   getAlunos, getEscolas, getCursos, createAluno, updateAluno, deleteAluno  
 } from '../services/api';
 
-import type { Escola, Curso } from '../types';
+import type { Aluno, Escola, Curso } from '../types';
 import { AppDialog } from '../components/AppDialog';
 import { PageHeader } from '../components/PageHeader';
 import { EmptyState } from '../components/EmptyState';
@@ -42,7 +42,7 @@ export default function Alunos() {
   const { isAdmin } = useAuth();
   const { confirmar, dialog } = useConfirm();
 
-  const [alunos,    setAlunos]    = useState<any[]>([]);
+  const [alunos,    setAlunos]    = useState<Aluno[]>([]);
   const [escolas,   setEscolas]   = useState<Escola[]>([]);
   const [cursos,    setCursos]    = useState<Curso[]>([]);
   const [loading,   setLoading]   = useState(true);
@@ -75,7 +75,7 @@ export default function Alunos() {
     setModal(true);
   };
 
-  const openEdit = (a: any) => {
+  const openEdit = (a: Aluno) => {
     setFormAluno({ 
       area: a.area || 'urbana', 
       distanciaEscola: String(a.distanciaEscola || ''), 
@@ -148,7 +148,7 @@ export default function Alunos() {
   };
 
   const columns = [
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'area', compare: (a, b) => cmpTexto(a.area, b.area), 
       renderHeaderCell: () => 'Área Residencial', 
       renderCell: i => (
@@ -159,32 +159,32 @@ export default function Alunos() {
         </TableCellLayout>
       )
     }),
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'distancia', compare: (a, b) => cmpNumero(a.distanciaEscola, b.distanciaEscola), 
       renderHeaderCell: () => 'Distância', 
       renderCell: i => <TableCellLayout media={<Location24Regular />}>{i.distanciaEscola ? `${i.distanciaEscola.toFixed(2)} km` : '—'}</TableCellLayout> 
     }),
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'transporte', compare: (a, b) => cmpTexto(a.tipoTransporte, b.tipoTransporte), 
       renderHeaderCell: () => 'Modo de Transporte', 
-      renderCell: i => <TableCellLayout media={<VehicleBus24Regular />}>{formatarTransporte(i.tipoTransporte)}</TableCellLayout> 
+      renderCell: i => <TableCellLayout media={<VehicleBus24Regular />}>{formatarTransporte(i.tipoTransporte ?? 'a_pe')}</TableCellLayout> 
     }),
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'tempo', compare: (a, b) => cmpNumero(a.tempoDeslocamentoMinutos, b.tempoDeslocamentoMinutos), 
       renderHeaderCell: () => 'Tempo de Trajeto', 
       renderCell: i => <TableCellLayout>{i.tempoDeslocamentoMinutos ? `${i.tempoDeslocamentoMinutos} min` : '—'}</TableCellLayout> 
     }),
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'escola', compare: (a, b) => cmpTexto(a.escola?.nome, b.escola?.nome), 
       renderHeaderCell: () => 'Escola Vinculada', 
       renderCell: i => <TableCellLayout><b>{i.escola?.nome ?? '—'}</b></TableCellLayout> 
     }),
-    createTableColumn<any>({ 
+    createTableColumn<Aluno>({ 
       columnId: 'curso', compare: (a, b) => cmpTexto(a.curso?.nome, b.curso?.nome), 
       renderHeaderCell: () => 'Curso', 
       renderCell: i => <TableCellLayout>{i.curso?.nome ?? '—'}</TableCellLayout> 
     }),
-    ...(isAdmin ? [createTableColumn<any>({ 
+    ...(isAdmin ? [createTableColumn<Aluno>({
       columnId: 'acoes', 
       renderHeaderCell: () => 'Ações',
       renderCell: i => (
@@ -220,9 +220,9 @@ export default function Alunos() {
                 {({ renderHeaderCell }) => <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>}
               </DataGridRow>
             </DataGridHeader>
-            <DataGridBody<any>>
+            <DataGridBody<Aluno>>
               {({ item, rowId }) => (
-                <DataGridRow<any> key={rowId}>
+                <DataGridRow<Aluno> key={rowId}>
                   {({ renderCell }) => <DataGridCell>{renderCell(item)}</DataGridCell>}
                 </DataGridRow>
               )}

@@ -8,9 +8,9 @@
 | Item | Valor |
 |---|---|
 | Servidor | `http://localhost:8090` |
-| Banco | MySQL `recodedb` |
+| Banco | PostgreSQL `recodedatabase` |
 | Ferramenta sugerida | Postman / Insomnia / curl |
-| Seed | [`DataLoader.java`](src/main/java/recode/leandrocrisci/projetofinal/DataLoader.java) — executa automaticamente na 1ª inicialização |
+| Seed | Execute [`script_tabelas_recodedb_postgresql.sql`](../script_tabelas_recodedb_postgresql.sql) antes da inicialização |
 
 ---
 
@@ -68,32 +68,32 @@
 
 #### CT-001 — Listar todas as escolas
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/escolas`  
+- **URL:** `http://localhost:8090/api/escolas`  
 - **Resultado esperado:** 200 OK, array com 50 escolas
 
 #### CT-002 — Buscar escola existente por ID
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/escolas/1`  
+- **URL:** `http://localhost:8090/api/escolas/1`  
 - **Resultado esperado:** 200 OK, objeto com `nome: "EMEF Monteiro Lobato"`
 
 #### CT-003 — Buscar escola por ID inexistente
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/escolas/9999`  
+- **URL:** `http://localhost:8090/api/escolas/9999`  
 - **Resultado esperado:** 500 (RuntimeException "Escola não encontrada com id: 9999")
 
 #### CT-004 — Buscar escola por nome parcial
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/escolas/buscar?nome=federal`  
+- **URL:** `http://localhost:8090/api/escolas/buscar?nome=federal`  
 - **Resultado esperado:** 200 OK, lista com 5 institutos federais
 
 #### CT-005 — Filtrar escolas por tipo
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/escolas/tipo?tipo=privada`  
+- **URL:** `http://localhost:8090/api/escolas/tipo?tipo=privada`  
 - **Resultado esperado:** 200 OK, apenas escolas privadas
 
 #### CT-006 — Criar escola válida
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/escolas`  
+- **URL:** `http://localhost:8090/api/escolas`  
 - **Body:**
 ```json
 {
@@ -107,7 +107,7 @@
 
 #### CT-007 — Criar escola com nome vazio (validação)
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/escolas`  
+- **URL:** `http://localhost:8090/api/escolas`  
 - **Body:**
 ```json
 { "nome": "", "tipo": "pública" }
@@ -116,7 +116,7 @@
 
 #### CT-008 — Atualizar escola
 - **Método:** PUT  
-- **URL:** `http://localhost:8080/api/escolas/1`  
+- **URL:** `http://localhost:8090/api/escolas/1`  
 - **Body:**
 ```json
 {
@@ -130,7 +130,7 @@
 
 #### CT-009 — Deletar escola
 - **Método:** DELETE  
-- **URL:** `http://localhost:8080/api/escolas/51`  
+- **URL:** `http://localhost:8090/api/escolas/51`  
 - **Resultado esperado:** 204 NO CONTENT
 
 ---
@@ -139,12 +139,12 @@
 
 #### CT-010 — Listar endereços de uma escola
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/enderecos-escolas/escola/1`  
+- **URL:** `http://localhost:8090/api/enderecos-escolas/escola/1`  
 - **Resultado esperado:** 200 OK, lista com 1 endereço da escola 1
 
 #### CT-011 — Criar endereço para escola existente
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/enderecos-escolas/escola/1`  
+- **URL:** `http://localhost:8090/api/enderecos-escolas/escola/1`  
 - **Body:**
 ```json
 {
@@ -168,17 +168,17 @@
 
 #### CT-013 — Listar cursos de uma escola
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/cursos/escola/11`  
+- **URL:** `http://localhost:8090/api/cursos/escola/11`  
 - **Resultado esperado:** 200 OK, cursos da ETEC Getúlio Vargas
 
 #### CT-014 — Buscar curso por nome
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/cursos/buscar?nome=técnico`  
+- **URL:** `http://localhost:8090/api/cursos/buscar?nome=técnico`  
 - **Resultado esperado:** 200 OK, todos os cursos técnicos
 
 #### CT-015 — Criar curso para escola existente
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/cursos/escola/1`  
+- **URL:** `http://localhost:8090/api/cursos/escola/1`  
 - **Body:**
 ```json
 {
@@ -191,7 +191,7 @@
 
 #### CT-016 — Criar curso para escola inexistente
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/cursos/escola/9999`  
+- **URL:** `http://localhost:8090/api/cursos/escola/9999`  
 - **Resultado esperado:** 500 (RuntimeException "Escola não encontrada")
 
 ---
@@ -200,22 +200,22 @@
 
 #### CT-017 — Listar alunos de um curso
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/alunos/curso/1`  
+- **URL:** `http://localhost:8090/api/alunos/curso/1`  
 - **Resultado esperado:** 200 OK, alunos matriculados no curso 1
 
 #### CT-018 — Listar alunos de uma escola
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/alunos/escola/11`  
+- **URL:** `http://localhost:8090/api/alunos/escola/11`  
 - **Resultado esperado:** 200 OK, alunos da escola 11
 
 #### CT-019 — Buscar aluno por nome parcial
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/alunos/buscar?nome=ana`  
+- **URL:** `http://localhost:8090/api/alunos/buscar?nome=ana`  
 - **Resultado esperado:** 200 OK, lista contendo "Ana Clara Souza" e "Nathalia Siqueira"
 
 #### CT-020 — Criar aluno com curso e escola válidos
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/alunos`  
+- **URL:** `http://localhost:8090/api/alunos`  
 - **Body:**
 ```json
 {
@@ -235,7 +235,7 @@
 
 #### CT-022 — Atualizar aluno trocando curso
 - **Método:** PUT  
-- **URL:** `http://localhost:8080/api/alunos/1`  
+- **URL:** `http://localhost:8090/api/alunos/1`  
 - **Body:**
 ```json
 {
@@ -255,12 +255,12 @@
 
 #### CT-023 — Listar avaliações de um aluno
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/avaliacoes-alunos/aluno/1`  
+- **URL:** `http://localhost:8090/api/avaliacoes-alunos/aluno/1`  
 - **Resultado esperado:** 200 OK, avaliação da aluna Ana Clara
 
 #### CT-024 — Criar avaliação com nota válida
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/avaliacoes-alunos`  
+- **URL:** `http://localhost:8090/api/avaliacoes-alunos`  
 - **Body:**
 ```json
 {
@@ -287,12 +287,12 @@
 
 #### CT-027 — Listar avaliações de qualidade de uma escola
 - **Método:** GET  
-- **URL:** `http://localhost:8080/api/avaliacoes-qualidade/escola/6`  
+- **URL:** `http://localhost:8090/api/avaliacoes-qualidade/escola/6`  
 - **Resultado esperado:** 200 OK, avaliação do Colégio Dom Pedro II (nota 5)
 
 #### CT-028 — Criar avaliação de qualidade com nota válida
 - **Método:** POST  
-- **URL:** `http://localhost:8080/api/avaliacoes-qualidade/escola/1`  
+- **URL:** `http://localhost:8090/api/avaliacoes-qualidade/escola/1`  
 - **Body:**
 ```json
 {
@@ -344,14 +344,9 @@
 
 ## 6. Como Executar
 
-### Opção A — DataLoader automático (recomendado)
-1. Suba a aplicação: `mvn spring-boot:run`  
-2. O [`DataLoader.java`](src/main/java/recode/leandrocrisci/projetofinal/DataLoader.java) detecta banco vazio e popula automaticamente.  
-3. Acesse os endpoints via Postman.
-
-### Opção B — Script SQL direto
-1. Abra o MySQL Workbench ou CLI.  
-2. Execute o arquivo [`src/main/resources/data.sql`](src/main/resources/data.sql).  
-3. Certifique-se de respeitar a ordem: escolas → endereços → cursos → alunos → avaliações.
-
-> **Atenção:** Não use as duas opções ao mesmo tempo para evitar duplicação de dados.
+### Opção A — Script PostgreSQL direto (recomendado)
+1. Crie o banco `recodedatabase`.
+2. Execute [`script_tabelas_recodedb_postgresql.sql`](../script_tabelas_recodedb_postgresql.sql) com psql ou outro cliente PostgreSQL.
+3. Configure as variáveis `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`.
+4. Suba a aplicação: `mvnw.cmd spring-boot:run`.
+5. Acesse os endpoints via Postman ou Insomnia.

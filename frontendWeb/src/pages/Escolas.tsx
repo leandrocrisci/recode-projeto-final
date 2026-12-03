@@ -54,13 +54,13 @@ export default function Escolas() {
   const [saving,     setSaving]     = useState(false);
 
   const encontrarEndereco = (id: number) => {
-    return enderecos.find(e => e.escola?.id === id || (e as any).escolaId === id);
+    return enderecos.find(e => e.escola?.id === id || e.escolaId === id);
   };
 
   const enderecoResumido = (id: number) => {
     const en = encontrarEndereco(id);
     if (!en) return '—';
-    if ((en as any).formattedAddress) return (en as any).formattedAddress;
+    if (en.formattedAddress) return en.formattedAddress;
     return [en.logradouro, en.numero, en.cidade, en.estado].filter(Boolean).join(', ');
   };
 

@@ -13,7 +13,7 @@ Aplicação web para gestão e acompanhamento de informações educacionais, com
 
 Instale e configure os seguintes itens antes de iniciar:
 
-- **Java JDK 21 ou superior.** O projeto solicita Java 21 no `pom.xml`; portanto, embora JDK 17+ seja um requisito geral, use JDK 21 para executar este projeto sem incompatibilidade.
+- **Java JDK 25.** O projeto solicita Java 25 no `pom.xml`; use JDK 25 para executar esta versão sem incompatibilidade.
 - **Node.js e npm.** O npm é incluído na instalação do Node.js.
 - Uma instância PostgreSQL, local ou hospedada no Render.
 - Um terminal, como PowerShell, e um navegador atualizado.

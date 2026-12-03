@@ -103,7 +103,15 @@ function PainelStreetView({ latitude, longitude, nome, onFechar }: PainelProps) 
         source: streetView.StreetViewSource.OUTDOOR, // só imagens de rua, sem interiores
       })
       // Altere o parâmetro ou callback adicionando a definição do tipo do objeto:
-      .then(({ data }: { data: any }) => {
+      .then(({ data }: {
+        data: {
+          formatted_address?: string;
+          location?: {
+            pano?: string;
+            latLng?: { lat(): number; lng(): number };
+          };
+        };
+      }) => {
         if (!ativo) return;
         const local = data.location;
         if (!local?.pano) { setEstado('sem-cobertura'); return; }
