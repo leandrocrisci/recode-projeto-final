@@ -254,7 +254,7 @@ Neste projeto, ferramentas de IA foram usadas como apoio para analisar o código
 ### Como acessar o projeto público
 
 1. Abra [github.com/leandrocrisci/recode-projeto-final](https://github.com/leandrocrisci/recode-projeto-final) para consultar o código-fonte.
-2. Para executar localmente, clone o repositório e siga as instruções do `README.md`; são necessários Java 21+, Node.js/npm e acesso a um PostgreSQL configurado.
+2. Para executar localmente, clone o repositório e siga as instruções do `README.md`; são necessários Java 25, Node.js/npm e acesso a um PostgreSQL configurado.
 3. A aplicação publicada usa serviços no Render. Os endereços registrados no `README.md` são `https://frontendweb-rcs5.onrender.com` (interface) e `https://webservice-xirs.onrender.com` (API). Disponibilidade e endereços podem mudar; consulte o README e a página do serviço antes de compartilhar esses links.
 4. A API usa o prefixo `/api`; o frontend publicado precisa apontar para a URL da API com esse sufixo.
 

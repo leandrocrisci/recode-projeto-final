@@ -38,9 +38,12 @@ npm --version
    $env:SPRING_DATASOURCE_URL = "jdbc:postgresql://host:5432/recodedatabase"
    $env:SPRING_DATASOURCE_USERNAME = "usuario-do-banco"
    $env:SPRING_DATASOURCE_PASSWORD = "sua-senha-local"
+   $env:JWT_SECRET = "gere-uma-chave-aleatoria-com-pelo-menos-32-caracteres"
+   $env:ADMIN_EMAIL = "administrador@example.test"
+   $env:ADMIN_SENHA = "senha-inicial-de-teste"
    ```
 
-   Substitua host, usuário e senha pelos valores do Render. Não grave credenciais no repositório. Defina as variáveis na mesma janela do PowerShell em que iniciar o backend; no Render, configure-as nas variáveis de ambiente do serviço.
+   Substitua host, usuário, senha e os dados do administrador pelos valores do seu ambiente. `JWT_SECRET` é obrigatório e precisa ter pelo menos 32 caracteres; `ADMIN_EMAIL` e `ADMIN_SENHA` são opcionais, mas devem ser configurados juntos para criar o administrador inicial. Não grave credenciais no repositório. Defina as variáveis na mesma janela do PowerShell em que iniciar o backend; no Render, configure-as nas variáveis de ambiente do serviço.
 
 ## Como executar
 
@@ -98,12 +101,20 @@ O Vite encaminha as requisições iniciadas por `/api` para `http://localhost:80
 ```text
 .
 ├── frontendWeb/    # Aplicação React, Fluent UI e configuração Vite
-└── backendJava/    # API Java Spring Boot, Maven e acesso a dados
+├── backendJava/    # API Java Spring Boot, Maven e acesso a dados
+├── scripts/        # Ferramentas de geração e teste dos diagramas Mermaid
+└── documentacao/diagramas/ # Diagramas de classes JPA e modelo PostgreSQL
 ```
+
+## Integração contínua e diagramas
+
+- O workflow **CI** executa `mvnw verify` no backend, lint e build no frontend, além dos testes do gerador Mermaid. Em pull requests para `main`, também verifica se os diagramas estão atualizados.
+- O workflow **Atualizar diagramas Mermaid** regenera e publica os arquivos em `documentacao/diagramas/` quando entidades JPA ou o script PostgreSQL mudam na branch `main`. Também pode ser iniciado manualmente pelo GitHub Actions.
+- Para gerar localmente, use `python scripts\gerar_diagramas.py`. Os diagramas renderizados no GitHub e suas fontes estão em [documentacao/diagramas/README.md](documentacao/diagramas/README.md).
 
 ## Solução de problemas
 
 - **Erro ao conectar ao PostgreSQL:** confirme que o banco está ativo, que a URL JDBC começa com `jdbc:postgresql://` e que `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` estão configuradas.
 - **Erro de conexão do frontend com a API:** verifique se o backend está ativo na porta `8090` e se o frontend está usando a configuração de proxy do Vite.
 - **Porta em uso:** encerre o processo que está usando a porta configurada ou ajuste a configuração correspondente. Se a porta `5174` estiver ocupada, confira no terminal qual endereço o Vite selecionou.
-- **Java incompatível:** confirme que o terminal está usando JDK 21 ou superior com `java -version`.
+- **Java incompatível:** confirme que o terminal está usando JDK 25 com `java -version`.

@@ -453,10 +453,10 @@ function TabOverview() {
             <CardHeader header={<Text weight="semibold">Backend</Text>} />
             <div style={{ padding: '0 16px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
               {[
-                ['Java 21', 'Versão definida no Maven'],
-                ['Spring Boot 3.3', 'Framework web'],
+                ['Java 25', 'Versão definida no Maven'],
+                ['Spring Boot 3.5.16', 'Framework web'],
                 ['Spring Data JPA', 'ORM / persistência'],
-                ['Hibernate 6.5', 'Implementação JPA'],
+                ['Hibernate 6.6', 'Implementação JPA'],
                 ['PostgreSQL', 'Banco de dados relacional'],
                 ['Maven', 'Build e dependências'],
               ].map(([tech, desc]) => (

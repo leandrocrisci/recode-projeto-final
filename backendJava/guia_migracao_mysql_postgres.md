@@ -43,7 +43,7 @@ O **PostgreSQL** é um banco de dados relacional e objeto-relacional de código 
 Abaixo estão os passos validados para extrair os dados e o esquema do seu banco de dados MySQL local e injetá-los no PostgreSQL hospedado no Render utilizando a versão universal em Java do **pgloader**.
 
 ### Passo 1: Pré-requisitos do Sistema
-1. Certifique-se de ter o **Java 21** ou superior instalado no seu Windows 11.
+1. Certifique-se de ter o **Java 25** instalado no seu Windows 11.
 2. Verifique abrindo o PowerShell ou Prompt de Comando e digitando:
    ```bash
    java -version

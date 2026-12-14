@@ -35,3 +35,11 @@ pnpm-debug.log*
 *.iml
 .DS_Store
 Thumbs.db
+
+# Local-only Copilot rules and prompt engineering
+/.copilot/
+/.github/copilot-instructions.md
+/.github/instructions/
+/.github/prompts/
+/.github/skills/
+/documentacao/engenharia-de-prompts/

@@ -1,0 +1,47 @@
+name: Atualizar diagramas Mermaid
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backendJava/src/main/java/**/model/*.java"
+      - "script_tabelas_recodedb_postgresql.sql"
+      - "scripts/gerar_diagramas.py"
+      - ".github/workflows/atualizar-diagramas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-diagramas-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    name: Gerar e publicar diagramas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar diagramas Mermaid
+        run: python scripts/gerar_diagramas.py
+
+      - name: Publicar alterações geradas
+        run: |
+          git add documentacao/diagramas
+          if git diff --cached --quiet -- documentacao/diagramas; then
+            echo "Os diagramas já estão atualizados."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: atualizar diagramas Mermaid"
+          git push

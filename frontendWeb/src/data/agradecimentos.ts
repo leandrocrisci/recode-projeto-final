@@ -65,7 +65,7 @@ export const recursos: Recurso[] = [
 export const fluxo = [
   { titulo: 'Navegador', detalhe: 'React 19, TypeScript e Fluent UI v9' },
   { titulo: 'Cliente HTTP', detalhe: 'Axios em /api, com registro na Central de Eventos' },
-  { titulo: 'API REST', detalhe: 'Spring Boot 3.3: Controller, Service e Repository' },
+  { titulo: 'API REST', detalhe: 'Spring Boot 3.5.16: Controller, Service e Repository' },
   { titulo: 'Banco de dados', detalhe: 'PostgreSQL com Spring Data JPA e Hibernate' },
 ];
 
@@ -90,10 +90,10 @@ export const tecnologias: GrupoTecnologias[] = [
   {
     titulo: 'Backend',
     itens: [
-      { nome: 'Java 21', papel: 'Linguagem do servidor' },
-      { nome: 'Spring Boot 3.3', papel: 'API REST, injeção de dependência e configuração' },
+      { nome: 'Java 25', papel: 'Linguagem do servidor' },
+      { nome: 'Spring Boot 3.5.16', papel: 'API REST, injeção de dependência e configuração' },
       { nome: 'Spring Data JPA', papel: 'Repositórios com consultas derivadas, sem SQL manual' },
-      { nome: 'Hibernate 6.5', papel: 'Mapeamento objeto-relacional das entidades' },
+      { nome: 'Hibernate 6.6', papel: 'Mapeamento objeto-relacional das entidades' },
       { nome: 'PostgreSQL', papel: 'Banco de dados relacional' },
       { nome: 'Maven', papel: 'Build e gerenciamento de dependências' },
     ],
